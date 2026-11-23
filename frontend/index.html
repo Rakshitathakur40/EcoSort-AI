@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSort AI — Smart Waste, Better Future</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview">
+      <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+      <span>EcoSort<span class="brand-ai"> AI</span>
+        <small>SMART WASTE PLATFORM</small>
+      </span>
+    </a>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="nav-link active" href="#overview" data-section="overview"><i class="bi bi-grid-1x2"></i> Overview</a>
+      <a class="nav-link" href="#scanner" data-section="scanner"><i class="bi bi-upc-scan"></i> AI Waste Scanner <span class="nav-pill">AI</span></a>
+      <a class="nav-link" href="#recommendation" data-section="recommendation"><i class="bi bi-lightbulb"></i> Disposal Guide</a>
+      <a class="nav-link" href="#centers" data-section="centers"><i class="bi bi-geo-alt"></i> Nearby Centers</a>
+      <a class="nav-link" href="#history" data-section="history"><i class="bi bi-clock-history"></i> Scan History</a>
+      <a class="nav-link" href="#analytics" data-section="analytics"><i class="bi bi-bar-chart-line"></i> Waste Analytics</a>
+    </nav>
+
+    
+
+    <div class="sidebar-bottom">
+      <div class="eco-card">
+        <div class="eco-card-icon"><i class="bi bi-globe-asia-australia"></i></div>
+        <strong>Small actions.<br>Big impact.</strong>
+        <p>Every correctly sorted item makes a difference.</p>
+        <div class="eco-progress"><span></span></div>
+        <small>Keep your green streak going!</small>
+      </div>
+      <!-- USER PROFILE SECTION -->
+
+      <!-- USER PROFILE SECTION -->
+      <button type="button" class="profile-button" id="profileBtn">
+        <span class="avatar" id="profileAvatar">U</span>
+
+        <span>
+          <b id="profileName">User</b>
+          <small id="profileRole">Eco Explorer</small>
+        </span>
+
+        <i class="bi bi-three-dots"></i>
+      </button>
+
+
+
+</div>
+</aside>
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn"><i class="bi bi-list"></i></button>
+      <div class="breadcrumb">Workspace <i class="bi bi-chevron-right"></i> <b id="pageCrumb">Overview</b></div>
+      <div class="top-actions">
+        <span class="live-status"><span></span> AI SYSTEM READY</span>
+        <button class="icon-btn" id="themeBtn"><i class="bi bi-moon-stars"></i></button>
+        <button class="icon-btn notification-btn" id="notifyBtn"><i class="bi bi-bell"></i><span></span></button>
+        
+        <span class="top-avatar">R</span>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page-section active-section" id="overview">
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">YOUR SUSTAINABILITY SPACE</div>
+          <h1>Waste less. <span>Live greener.</span></h1>
+          <p class="subheading">Make smarter disposal decisions with AI-powered waste intelligence.</p>
+        </div>
+        <button class="primary-btn" onclick="goTo('scanner')"><i class="bi bi-camera"></i> Scan an item <i class="bi bi-arrow-up-right"></i></button>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <div class="hero-chip"><i class="bi bi-stars"></i> INTELLIGENCE FOR A CLEANER PLANET</div>
+          <h2>Give every item<br>a <em>better next life.</em></h2>
+          <p>Identify waste, discover the right disposal method, and find responsible recycling options — all in one place.</p>
+          <button class="light-btn" onclick="goTo('scanner')">Try AI scanner <i class="bi bi-arrow-right"></i></button>
+          <div class="hero-foot">
+            <span><i class="bi bi-check-circle-fill"></i> Smart classification</span>
+            <span><i class="bi bi-check-circle-fill"></i> Actionable guidance</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="planet"><i class="bi bi-recycle"></i></div>
+          <div class="float-card float-card-one"><span class="float-icon green"><i class="bi bi-leaf"></i></span><span><b>Eco-friendly</b><small>Choices start here</small></span></div>
+          <div class="float-card float-card-two"><span class="float-icon lime"><i class="bi bi-cpu"></i></span><span><b>AI powered</b><small>Waste insights</small></span></div>
+          <div class="spark spark-a">✳</div>
+          <div class="spark spark-b">✦</div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+
+  <!-- Total Classifications -->
+  <article class="stat-card">
+    <div class="stat-top">
+      <span>Total Scans</span>
+      <span class="stat-icon mint">
+        <i class="bi bi-upc-scan"></i>
+      </span>
+    </div>
+
+    <div class="stat-number" id="totalScans">0</div>
+    <div class="stat-note">Total records saved in database</div>
+  </article>
+
+  <!-- Most Classified Category -->
+  <article class="stat-card">
+    <div class="stat-top">
+      <span>Most Classified</span>
+      <span class="stat-icon lime-bg">
+        <i class="bi bi-recycle"></i>
+      </span>
+    </div>
+
+    <div class="stat-number" id="topCategory">—</div>
+    <div class="stat-note">Category with the highest scan count</div>
+  </article>
+
+  <!-- Categories Detected -->
+  <article class="stat-card">
+    <div class="stat-top">
+      <span>Categories Detected</span>
+      <span class="stat-icon yellow">
+        <i class="bi bi-tags"></i>
+      </span>
+    </div>
+
+    <div class="stat-number" id="categoryCount">0</div>
+    <div class="stat-note">Distinct categories in scan records</div>
+  </article>
+
+  <!-- Model Accuracy -->
+  <article class="stat-card">
+    <div class="stat-top">
+      <span>Model Test Accuracy</span>
+      <span class="stat-icon blue">
+        <i class="bi bi-cpu"></i>
+      </span>
+    </div>
+
+    <div class="stat-number">88.28<small>%</small></div>
+    <div class="stat-note">Evaluated on 3,371 test images</div>
+  </article>
+
+</div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Quick actions</h3><p>What would you like to do today?</p></div></div>
+          <div class="quick-actions">
+            <button class="quick-action" onclick="goTo('scanner')"><span class="quick-icon q-green"><i class="bi bi-camera"></i></span><b>Scan waste</b><small>Identify an item</small></button>
+            <button class="quick-action" onclick="goTo('recommendation')"><span class="quick-icon q-yellow"><i class="bi bi-lightbulb"></i></span><b>Disposal guide</b><small>Learn what to do</small></button>
+            <button class="quick-action" onclick="goTo('centers')"><span class="quick-icon q-blue"><i class="bi bi-geo-alt"></i></span><b>Find a center</b><small>Recycle responsibly</small></button>
+          </div>
+        </article>
+        <article class="panel">
+  <div class="panel-heading">
+    <div>
+      <h3>Recent activity</h3>
+      <p>Your latest waste scans</p>
+    </div>
+
+    <button class="text-btn" onclick="goTo('history')">
+      View history →
+    </button>
+  </div>
+
+  <div class="activity-list" id="recentActivity">
+    <p>No recent scans yet.</p>
+  </div>
+</article>
+      </div>
+    </section>
+
+    <!-- AI SCANNER -->
+    <section class="page-section" id="scanner">
+      <div class="section-heading">
+        <div><div class="eyebrow">AI-POWERED IDENTIFICATION</div><h1>AI Waste <span>Scanner</span></h1><p class="subheading">Upload a photo and get a waste category with disposal guidance.</p></div>
+        <span class="live-status">
+  <span></span> AI CLASSIFICATION
+</span>
+      </div>
+      <div class="scanner-layout">
+        <div class="panel upload-panel">
+          <div class="panel-heading"><div><h3>Upload your waste item</h3><p>Use a clear photo of one item.</p></div><span class="step-number">01</span></div>
+          <label class="upload-zone" id="dropZone" for="imageInput">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <span class="upload-icon"><i class="bi bi-cloud-arrow-up"></i></span>
+              <b>Drop your image here</b>
+              <span>or <u>browse files</u> from your device</span>
+              <small>JPG, PNG, WEBP · Max 10 MB</small>
+            </div>
+            <img id="imagePreview" alt="Selected waste item preview" hidden>
+            <div id="cameraBox" hidden>
+  <video id="cameraVideo" autoplay playsinline></video>
+
+  <div class="camera-actions">
+    <button type="button" id="capturePhotoBtn">Capture Photo</button>
+    <button type="button" id="closeCameraBtn">Close Camera</button>
+  </div>
+
+  <canvas id="cameraCanvas" hidden></canvas>
+</div>
+          </label>
+          <div class="camera-controls">
+  <button type="button" class="secondary-btn" id="openCameraBtn">
+    <i class="bi bi-camera"></i> Use Camera
+  </button>
+</div>
+          
+
+  
+          <div class="upload-controls">
+            <button class="secondary-btn" id="sampleBtn"><i class="bi bi-images"></i> Use sample item</button>
+            <button class="primary-btn" id="analyzeBtn" disabled><i class="bi bi-stars"></i> Analyze item</button>
+          </div>
+          <div class="privacy-note">
+  <i class="bi bi-shield-check"></i>
+  Your selected image is securely submitted to the EcoSort AI backend for classification.
+</div>
+        </div>
+        <div class="panel result-panel">
+          <div class="panel-heading"><div><h3>Classification result</h3><p>AI insights will appear here</p></div><span class="step-number">02</span></div>
+          <div class="empty-result" id="emptyResult">
+            <div class="empty-illustration"><i class="bi bi-box-seam"></i></div>
+            <b>Ready when you are</b>
+            <p>Upload an item to see its predicted category, confidence and disposal recommendation.</p>
+          </div>
+          <div id="resultContent" hidden></div>
+        </div>
+      </div>
+      <div class="notice-banner"><i class="bi bi-info-circle"></i><span><b>Prototype mode:</b> predictions are simulated. Connect your FastAPI + Python model for real AI results.</span></div>
+    </section>
+
+    <!-- DISPOSAL GUIDE -->
+    <section class="page-section" id="recommendation">
+      <div class="section-heading"><div><div class="eyebrow">DISPOSE WITH CONFIDENCE</div><h1>Smart Disposal <span>Guide</span></h1><p class="subheading">Choose a category to explore responsible disposal methods.</p></div></div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Plastic"><span class="category-art plastic-art"><i class="bi bi-cup-straw"></i></span><b>Plastic</b><p>Bottles, containers, packaging</p><span class="category-link">View guidance ↗️</span></button>
+        <button class="category-card" data-category="Paper"><span class="category-art paper-art"><i class="bi bi-file-earmark-text"></i></span><b>Paper & cardboard</b><p>Boxes, newspapers, clean paper</p><span class="category-link">View guidance ↗️</span></button>
+        <button class="category-card" data-category="E-waste"><span class="category-art ewaste-art"><i class="bi bi-cpu"></i></span><b>E-waste</b><p>Phones, cables, batteries</p><span class="category-link">View guidance ↗️</span></button>
+        <button class="category-card" data-category="Organic"><span class="category-art organic-art"><i class="bi bi-flower1"></i></span><b>Organic</b><p>Food scraps and garden waste</p><span class="category-link">View guidance ↗️</span></button>
+        <button class="category-card" data-category="Glass"><span class="category-art glass-art"><i class="bi bi-droplet"></i></span><b>Glass</b><p>Bottles and jars</p><span class="category-link">View guidance ↗️</span></button>
+        <button class="category-card" data-category="Metal"><span class="category-art metal-art"><i class="bi bi-nut"></i></span><b>Metal</b><p>Cans and scrap metal</p><span class="category-link">View guidance ↗️</span></button>
+      </div>
+      <div class="panel guide-detail" id="guideDetail"><div class="guide-detail-icon"><i class="bi bi-lightbulb"></i></div><div><div class="eyebrow">QUICK TIP</div><h3>Select a waste category</h3><p>Practical disposal instructions will appear here.</p></div></div>
+    </section>
+
+    <!-- RECYCLING CENTERS -->
+    
+<!-- RECYCLING CENTERS -->
+<section class="page-section" id="centers">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">CLOSE THE LOOP</div>
+      <h1>Recycling <span>Centers</span></h1>
+      <p class="subheading">Search recycling centers by city and waste type.</p>
+    </div>
+  </div>
+
+  <div class="center-search">
+    <i class="bi bi-search"></i>
+    <input
+      type="text"
+      id="centerCitySearch"
+      placeholder="Enter city name (e.g. Indore, Bhopal)..."
+    >
+    <select id="centerFilter">
+      <option value="all">All waste types</option>
+      <option value="E-waste">E-waste</option>
+      <option value="Plastic">Plastic</option>
+      <option value="Paper">Paper</option>
+      <option value="Metal">Metal</option>
+      <option value="Glass">Glass</option>
+      <option value="Organic">Organic</option>
+    </select>
+    <button class="primary-btn" id="searchCentersBtn">
+      Search
+    </button>
+  </div>
+
+  <p id="centerResultsMessage" class="fine-print">
+    Enter a city to find recycling centers.
+  </p>
+
+  <div class="center-grid" id="centerGrid">
+    <!-- Real center cards will load from the database here -->
+  </div>
+
+  <div id="centerDetails" class="panel" hidden></div>
+</section>
+
+
+    <!-- SCAN HISTORY -->
+    <section class="page-section" id="history">
+      <div class="section-heading"><div><div class="eyebrow">YOUR GREEN JOURNEY</div><h1>Scan <span>History</span></h1><p class="subheading">Review items classified in this session.</p></div><button class="secondary-btn" id="exportBtn"><i class="bi bi-download"></i> Export CSV</button></div>
+      <div class="panel history-panel">
+        <div class="history-toolbar"><div class="center-search history-search"><i class="bi bi-search"></i><input id="historySearch" placeholder="Search scanned items..."></div><span id="historyCount">Loading...</span></div>
+        <div class="table-responsive"><table class="table history-table"><thead><tr><th>ITEM</th><th>CATEGORY</th><th>DISPOSAL ACTION</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+        <div class="empty-table" id="emptyHistory" hidden>No matching scans found.</div>
+      </div>
+    </section>
+        <!-- WASTE ANALYTICS -->
+    <section class="page-section" id="analytics">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ENVIRONMENTAL IMPACT</div>
+          <h1>Waste <span>Analytics</span></h1>
+          <p class="subheading">Understand the waste you've scanned by disposal category.</p>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-recycle"></i></div>
+          <div class="stat-label">Recyclable</div>
+          <h2 id="recyclableCount">0</h2>
+          <p>Paper, cardboard, glass, metal & plastic</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-exclamation-triangle"></i></div>
+          <div class="stat-label">Hazardous</div>
+          <h2 id="hazardousCount">0</h2>
+          <p>E-waste scans</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="bi bi-leaf"></i></div>
+          <div class="stat-label">Biodegradable</div>
+          <h2 id="biodegradableCount">0</h2>
+          <p>Organic waste scans</p>
+        </div>
+
+      </div>
+
+      <!-- Chart -->
+      <div class="panel analytics-panel">
+        <h3>Waste Distribution</h3>
+        <p class="fine-print">Category-wise breakdown of all scanned waste</p>
+
+        <div style="max-width:500px; margin:auto; padding:20px;">
+          <canvas id="wasteImpactChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    
+<!-- LOGIN / SIGNUP MODAL -->
+ <!-- USER PROFILE MODAL -->
+<div class="account-overlay" id="profileOverlay" hidden>
+  <div class="account-modal">
+    <button class="account-close" id="closeProfileBtn">&times;</button>
+
+    <div class="account-heading">
+      <div class="account-logo">
+        <i class="bi bi-person-circle"></i>
+      </div>
+      <h2>My Account</h2>
+      <p>Your EcoSort AI profile</p>
+    </div>
+
+    <div class="profile-details">
+      <p><b>Name:</b> <span id="accountProfileName">User</span></p>
+      <p><b>Email:</b> <span id="accountProfileEmail">Not available</span></p>
+    </div>
+
+    <button type="button" class="account-submit" id="logoutBtn">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </button>
+  </div>
+</div>
+<div class="account-overlay" id="accountOverlay" hidden>
+  <div class="account-modal">
+
+    <button type="button" class="account-close"
+      id="closeAccountBtn" aria-label="Close">
+      &times;
+    </button>
+
+    <div class="account-heading">
+      <div class="account-logo">
+        <i class="bi bi-recycle"></i>
+      </div>
+      <h2>Welcome to EcoSort AI</h2>
+      <p>Make every waste decision count.</p>
+    </div>
+
+    <div class="account-tabs">
+      <button type="button" data-auth-mode="login"
+        class="active">Login</button>
+
+      <button type="button" data-auth-mode="signup">
+        Sign Up
+      </button>
+    </div>
+
+    <form id="accountForm">
+
+      <div class="account-field" id="nameField" hidden>
+        <label for="accountName">Full Name</label>
+        <input type="text" id="accountName"
+          placeholder="Enter your name" autocomplete="name">
+      </div>
+
+      <div class="account-field">
+        <label for="accountEmail">Email Address</label>
+        <input type="email" id="accountEmail"
+          placeholder="you@example.com"
+          autocomplete="email" required>
+      </div>
+
+      <div class="account-field">
+        <label for="accountPassword">Password</label>
+        <input type="password" id="accountPassword"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          minlength="8" required>
+      </div>
+
+      <div class="account-field" id="confirmField" hidden>
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword"
+          placeholder="Re-enter password"
+          autocomplete="new-password" minlength="8">
+      </div>
+
+      <p id="accountMessage" class="account-message"
+        role="status"></p>
+
+      <button type="submit" id="accountSubmit"
+        class="account-submit">
+        Login
+      </button>
+
+      <p class="account-terms">
+        Smart waste management for a greener future.
+      </p>
+
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

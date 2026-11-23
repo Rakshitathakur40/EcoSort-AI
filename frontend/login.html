@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSort AI | Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f3f7ef;
+    color: #17251c;
+}
+
+.login-container {
+    width: 900px;
+    max-width: 100%;
+    min-height: 550px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+}
+
+/* LEFT SIDE */
+
+.welcome-section {
+    background: linear-gradient(145deg, #071b11, #1b542e);
+    color: white;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d9f84a;
+}
+
+.logo span {
+    color: white;
+}
+
+.welcome-section h1 {
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+.welcome-section h1 span {
+    color: #d9f84a;
+}
+
+.welcome-section p {
+    color: #d0ddd2;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* RIGHT SIDE */
+
+.form-section {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-section h2 {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #718078;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* TABS */
+
+.tabs {
+    display: flex;
+    background: #f0f4ed;
+    padding: 5px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.tab.active {
+    background: #16803d;
+    color: white;
+}
+
+/* INPUT FIELDS */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfe7dd;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #16803d;
+    box-shadow: 0 0 0 3px rgba(22,128,61,0.1);
+}
+
+.form-group input.invalid {
+    border-color: #c62828;
+}
+
+.error {
+    color: #c62828;
+    font-size: 11px;
+    display: block;
+    min-height: 14px;
+    margin-top: 4px;
+}
+
+/* PASSWORD */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 60px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #16803d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* SUBMIT */
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #16803d;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    background: #105b2c;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.message {
+    font-size: 12px;
+    min-height: 18px;
+    margin-top: 12px;
+}
+
+.message.error {
+    color: #c62828;
+}
+
+.message.success {
+    color: #16803d;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #718078;
+    margin-top: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:700px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+    }
+
+    .form-section {
+        padding: 28px 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT SECTION -->
+
+    <div class="welcome-section">
+
+        <div class="logo">
+            ♻ EcoSort <span>AI</span>
+        </div>
+
+        <div>
+            <h1>
+                Waste less.<br>
+                <span>Live greener.</span>
+            </h1>
+
+            <p>
+                Identify waste, learn responsible disposal
+                and make every item count for a greener planet.
+            </p>
+        </div>
+
+        <p>♻ Small actions. Big impact.</p>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+
+    <div class="form-section">
+
+        <h2 id="formTitle">Welcome back!</h2>
+
+        <p class="subtitle" id="formSubtitle">
+            Enter your details to access your EcoSort AI dashboard.
+        </p>
+
+        <!-- LOGIN / SIGNUP TABS -->
+
+        <div class="tabs">
+
+            <button class="tab active"
+                    type="button"
+                    data-mode="login">
+                Login
+            </button>
+
+            <button class="tab"
+                    type="button"
+                    data-mode="signup">
+                Sign Up
+            </button>
+
+        </div>
+
+        <form id="authForm" novalidate>
+
+            <!-- NAME -->
+
+            <div class="form-group" id="nameGroup" hidden>
+
+                <label for="name">Full Name</label>
+
+                <input type="text"
+                       id="name"
+                       placeholder="Enter your name">
+
+                <small class="error" id="nameError"></small>
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email">
+
+                <small class="error" id="emailError"></small>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="password-box">
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter password">
+
+                    <button type="button"
+                            class="show-btn"
+                            data-show="password">
+                        Show
+                    </button>
+
+                </div>
+
+                <small class="error" id="passwordError"></small>
+
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group" id="confirmGroup" hidden>
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-box">
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="Confirm password">
+
+                    <button type="button"
+                            class="show-btn"
+                            data-show="confirmPassword">
+                        Show
+                    </button>
+
+                </div>
+
+                <small class="error" id="confirmError"></small>
+
+            </div>
+
+            <button type="submit"
+                    class="submit-btn"
+                    id="submitBtn">
+                Login to Dashboard
+            </button>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+        <div class="footer">
+            Your greener journey starts here.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let currentMode = "login";
+
+// Login / Signup switching
+document.querySelectorAll("[data-mode]").forEach(button => {
+    button.addEventListener("click", () => {
+
+        currentMode = button.dataset.mode;
+
+        const signup = currentMode === "signup";
+
+        $("nameGroup").hidden = !signup;
+        $("confirmGroup").hidden = !signup;
+
+        $("formTitle").textContent =
+            signup ? "Create your account" : "Welcome back!";
+
+        $("submitBtn").textContent =
+            signup ? "Create Account" : "Login to Dashboard";
+
+        document.querySelectorAll("[data-mode]").forEach(tab => {
+            tab.classList.toggle("active", tab === button);
+        });
+
+        clearErrors();
+    });
+});
+
+
+// Clear validation errors
+function clearErrors() {
+
+    ["name", "email", "password", "confirmPassword"].forEach(id => {
+        const input = $(id);
+        const error = $(id + "Error");
+
+        if (input) input.classList.remove("invalid");
+        if (error) error.textContent = "";
+    });
+
+    $("message").textContent = "";
+}
+
+
+// DOM Validation
+function validateForm() {
+
+    clearErrors();
+
+    let valid = true;
+
+    const name = $("name").value.trim();
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    const confirmPassword = $("confirmPassword").value;
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (currentMode === "signup" && name.length < 2) {
+        $("nameError").textContent = "Enter a valid name.";
+        $("name").classList.add("invalid");
+        valid = false;
+    }
+
+    if (!emailPattern.test(email)) {
+        $("emailError").textContent = "Enter a valid email.";
+        $("email").classList.add("invalid");
+        valid = false;
+    }
+
+    if (password.length < 8) {
+        $("passwordError").textContent =
+            "Password must contain at least 8 characters.";
+        $("password").classList.add("invalid");
+        valid = false;
+    }
+
+    if (currentMode === "signup") {
+
+        if (confirmPassword === "") {
+            $("confirmError").textContent = "Confirm your password.";
+            $("confirmPassword").classList.add("invalid");
+            valid = false;
+
+        } else if (password !== confirmPassword) {
+            $("confirmError").textContent = "Passwords do not match.";
+            $("confirmPassword").classList.add("invalid");
+            valid = false;
+        }
+    }
+
+    return valid;
+}
+
+
+// Show / Hide Password
+document.querySelectorAll("[data-show]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const input = $(button.dataset.show);
+
+        input.type =
+            input.type === "password" ? "text" : "password";
+
+        button.textContent =
+            input.type === "password" ? "Show" : "Hide";
+    });
+});
+
+
+// Login / Signup Submit
+
+$("authForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!validateForm()) {
+        return;
+    }
+
+    const submitBtn = $("submitBtn");
+    const message = $("message");
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    const isSignup = currentMode === "signup";
+
+    const endpoint = isSignup
+        ? "/api/auth/signup"
+        : "/api/auth/login";
+
+    const requestData = isSignup
+        ? {
+            name: $("name").value.trim(),
+            email: email,
+            password: password
+        }
+        : {
+            email: email,
+            password: password
+        };
+
+    try {
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Please wait...";
+
+        message.textContent = "";
+        message.className = "message";
+
+        const response = await fetch(
+            `http://127.0.0.1:8000${endpoint}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestData)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Authentication failed."
+            );
+        }
+
+        if (isSignup) {
+
+            message.textContent =
+                "Account created! Please login.";
+
+            message.className = "message success";
+
+            document.querySelector('[data-mode="login"]').click();
+
+            $("email").value = email;
+            $("password").value = "";
+
+        } else {
+
+            // Store token for this browser tab session
+            sessionStorage.setItem(
+                "access_token",
+                data.access_token
+            );
+
+            sessionStorage.setItem(
+                "user",
+                JSON.stringify(data.user)
+            );
+
+            message.textContent =
+                "Login successful! Opening dashboard...";
+
+            message.className = "message success";
+
+            setTimeout(() => {
+                window.location.href = "./index.html";
+            }, 700);
+
+        }
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.className = "message error";
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+        submitBtn.textContent =
+            currentMode === "signup"
+                ? "Create Account"
+                : "Login to Dashboard";
+    }
+
+});
+
+    
+
+
+
+// FORM SUBMISSION
+
+</script>
+
+</body>
+</html>

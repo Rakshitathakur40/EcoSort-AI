@@ -1,0 +1,8 @@
+Actual / Predicted,cardboard,e_waste,glass,metal,organic,paper,plastic
+cardboard,409,1,2,12,2,31,19
+e_waste,4,242,2,6,0,4,2
+glass,0,0,604,34,6,3,56
+metal,4,0,16,393,1,6,18
+organic,2,0,0,2,376,2,1
+paper,43,3,6,14,2,447,10
+plastic,10,0,42,26,0,12,496

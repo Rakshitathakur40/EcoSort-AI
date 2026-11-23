@@ -1,0 +1,38 @@
+
+
+
+
+# Environment variables / secrets
+.env
+**/.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+venv313/
+
+# Node modules
+node_modules/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# Dataset
+backend/dataset/
+
+# Temporary files
+tmp/
+temp/
