@@ -74,7 +74,6 @@ EcoSort AI
 │   ├── training/
 │   └── requirements.txt
 │
-├── routes/
 ├── .gitignore
 └── README.md
 ```
