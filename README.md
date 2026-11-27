@@ -178,10 +178,6 @@ Image preprocessing includes resizing images to 224 × 224 pixels and converting
 
 Project Guide: **Prof. Barkha Namdev**
 
-## 📌 Project Status
-
-This project is under active development. Additional features, improvements, testing, and documentation will be added progressively.
-
 ---
 
 ⭐ If you find this project interesting, feel free to explore it and provide feedback.
