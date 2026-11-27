@@ -163,26 +163,11 @@ if (notifyBtn) {
 
 if (profileBtn) {
   profileBtn.addEventListener("click", () => {
-    const user = JSON.parse(
-      localStorage.getItem("ecosort_user") || "null"
-    );
+    const profileDropdown = document.getElementById("profileDropdown");
 
-    const token = localStorage.getItem("ecosort_token");
-    const profileOverlay = document.getElementById("profileOverlay");
-
-    if (!token) {
-      showToast("Please login first.");
-      return;
+    if (profileDropdown) {
+      profileDropdown.hidden = !profileDropdown.hidden;
     }
-
-    document.getElementById("accountProfileName").textContent =
-      user?.name || "User";
-
-    document.getElementById("accountProfileEmail").textContent =
-      user?.email || "Email unavailable";
-
-    profileOverlay.hidden = false;
-    profileOverlay.classList.add("active");
   });
 }
 // --------------------------------
@@ -476,7 +461,22 @@ renderResult(result);
     errorBox.style.color = "#b42318";
     errorBox.style.textAlign = "center";
 
-    errorBox.textContent = error.message;
+    errorBox.innerHTML = `
+  <div style="font-size:24px;margin-bottom:8px;">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+  </div>
+
+  <strong>Image Not Recognized</strong>
+
+  <p style="font-size:12px;margin:8px 0 0;">
+    ${error.message}
+  </p>
+
+  <p style="font-size:11px;margin-top:10px;">
+    Please upload cardboard, e-waste, glass, metal, organic,
+    paper, or plastic.
+  </p>
+`;
 
     resultContent.appendChild(errorBox);
   }
@@ -1687,6 +1687,9 @@ loadAdminStats();
 // LOGOUT FUNCTION
 // ===============================
 
+// LOGOUT FUNCTION
+// ===============================
+
 const logoutBtn = document.getElementById("logoutBtn");
 
 if (logoutBtn) {
@@ -1699,15 +1702,14 @@ if (logoutBtn) {
     sessionStorage.removeItem("access_token");
     sessionStorage.removeItem("user");
 
-    // Close profile popup
-    const profileOverlay = document.getElementById("profileOverlay");
+    // Close profile dropdown
+    const profileDropdown = document.getElementById("profileDropdown");
 
-    if (profileOverlay) {
-      profileOverlay.classList.remove("active");
-      profileOverlay.hidden = true;
+    if (profileDropdown) {
+      profileDropdown.hidden = true;
     }
 
-    // Redirect to login page
+    // Redirect to login
     window.location.href = "login.html";
   });
 }

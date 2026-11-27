@@ -54,7 +54,13 @@
 
         <i class="bi bi-three-dots"></i>
       </button>
-
+      <!-- PROFILE DROPDOWN -->
+      <div class="profile-dropdown" id="profileDropdown" hidden>
+        <button type="button" id="logoutBtn">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
+        </button>
+      </div>
 
 
 </div>
@@ -371,28 +377,8 @@
     
 <!-- LOGIN / SIGNUP MODAL -->
  <!-- USER PROFILE MODAL -->
-<div class="account-overlay" id="profileOverlay" hidden>
-  <div class="account-modal">
-    <button class="account-close" id="closeProfileBtn">&times;</button>
 
-    <div class="account-heading">
-      <div class="account-logo">
-        <i class="bi bi-person-circle"></i>
-      </div>
-      <h2>My Account</h2>
-      <p>Your EcoSort AI profile</p>
-    </div>
 
-    <div class="profile-details">
-      <p><b>Name:</b> <span id="accountProfileName">User</span></p>
-      <p><b>Email:</b> <span id="accountProfileEmail">Not available</span></p>
-    </div>
-
-    <button type="button" class="account-submit" id="logoutBtn">
-      <i class="bi bi-box-arrow-right"></i> Logout
-    </button>
-  </div>
-</div>
 <div class="account-overlay" id="accountOverlay" hidden>
   <div class="account-modal">
 

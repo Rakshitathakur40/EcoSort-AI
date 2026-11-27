@@ -1759,44 +1759,58 @@ h1 span {
   justify-content: center;
   gap: 10px;
 }
-.profile-container {
-    position: relative;
-}
-
-.profile-dropdown {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: 170px;
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 6px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-    z-index: 9999;
-}
-
-.profile-dropdown[hidden] {
-    display: none;
-}
-
-.profile-dropdown button {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    color: #dc2626;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-.profile-dropdown button:hover {
-    background: #fef2f2;
-}
 
 
 /* USER PROFILE MODAL */
+/* PROFILE DROPDOWN */
+.profile-dropdown {
+  margin: 6px 0 0 45px;
+  width: calc(100% - 50px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  animation: profileDrop 0.2s ease;
+}
+
+.profile-dropdown[hidden] {
+  display: none;
+}
+
+.profile-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.profile-dropdown button:hover {
+  background: #fce8e6;
+  color: #c0392b;
+}
+
+.profile-dropdown button i {
+  font-size: 15px;
+}
+
+@keyframes profileDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

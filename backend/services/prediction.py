@@ -87,6 +87,18 @@ def predict_waste(image_file):
     predicted_category = class_names[predicted_index]
 
     confidence = float(scores[predicted_index]) * 100
+        # --------------------------------
+    # CONFIDENCE VALIDATION
+    # --------------------------------
+
+    MIN_CONFIDENCE = 30
+
+    if confidence < MIN_CONFIDENCE:
+        raise ValueError(
+            "This image is not recognized as a supported waste category. "
+            "Please upload an image of cardboard, e-waste, glass, metal, "
+            "organic, paper, or plastic."
+        )
 
     probabilities = {
         class_names[index]: round(float(scores[index]) * 100, 2)
